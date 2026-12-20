@@ -8,7 +8,17 @@ Whiteout bridges deep vehicle-dynamics analysis and everyday driver understandin
 
 ---
 
-## Quick Start (Zero Install Required)
+## Live Demo (AWS · `ap-south-1`)
+
+**Try Whiteout live in your browser (no install required):**  
+https://naa162t4nk.execute-api.ap-south-1.amazonaws.com/
+
+- Served over HTTPS in **AWS `ap-south-1` (Mumbai)** via **API Gateway HTTP API v2**, **ARM64 Node.js 24 AWS Lambda**, and **private Amazon S3**.
+- Clicking **Verify** in Brake Lab or completing any drive exercises the live `POST /analyse` Lambda backend (`x-whiteout-runtime: aws-lambda`) and displays the **`AWS backend verified`** badge.
+
+---
+
+## Quick Start (Local · Zero Install Required)
 
 **Requirements:** [Node.js 24+](https://nodejs.org/) and a modern WebGL browser (Chrome / Edge).
 
@@ -107,6 +117,30 @@ For end-to-end Playwright browser tests (requires Chrome + Playwright):
 ```bash
 npm install
 npm run test:browser
+```
+
+---
+
+## AWS Serverless Deployment (`ap-south-1`)
+
+The live deployment is managed as pure CloudFormation in [`infra/whiteout-atlas-cfn.yaml`](infra/whiteout-atlas-cfn.yaml) with PowerShell automation scripts in [`infra/`](infra/) (no SAM CLI required):
+
+- **Same-Origin HTTPS Gateway (`API Gateway HTTP API v2`):** Routes `POST /analyse` directly to `whiteout-replay` (`2 req/s`, burst `5` route throttle) and static routes to `whiteout-static`.
+- **Dual ARM64 Node.js 24 Lambda Functions:**
+  - `whiteout-replay` (`512 MB`, `10 s` timeout, `~252 KB` clean bundle) — deterministic physics replay and bounded Brake Lab batch verification (`api/index.js`).
+  - `whiteout-static` (`256 MB`, zero external dependencies) — serves same-origin HTML/JS/CSS/JSON/Web Worker assets from private S3 and issues `302` SigV4-presigned HTTPS redirects (with S3 CORS) for large 3D `.glb` scenes and `.hdr` skyboxes.
+- **Private S3 & Least-Privilege IAM:** All four S3 Block Public Access settings are enabled (anonymous direct S3 reads return HTTP `403`); Lambda IAM roles are scoped strictly to their own 7-day CloudWatch log groups and read-only access to the site bucket.
+- **Optional CloudFront OAC & Cost Guardrails:** CloudFront OAC (`HTTP/2+3`, `PriceClass_200`, AWS managed cache/security policies) is built in behind `EnableCloudFront=true`, and an optional `$10/month` AWS Budget (`50%` and `100%` email alerts) can be attached via `-AlertEmail`.
+
+```powershell
+# Validate, stage release/atlas, package Lambda, deploy stack, sync S3, and verify live parity
+.\infra\deploy.ps1 -Profile whiteout -Region ap-south-1 -AlertEmail "<your-email>"
+
+# Re-run read-only live verification (HTTPS, MIME types, S3 403 block, Lambda parity)
+.\infra\verify.ps1 -Profile whiteout -Region ap-south-1
+
+# Tear down stack and retained buckets after judging
+.\infra\teardown.ps1 -Profile whiteout -Region ap-south-1 -ConfirmDestroy -DeleteArtifactBucket
 ```
 
 ---

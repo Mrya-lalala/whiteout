@@ -178,8 +178,12 @@ aws s3 sync $SiteDir "s3://$SiteBucket/" --exclude "*" --include "*.css" --conte
 aws s3 sync $SiteDir "s3://$SiteBucket/" --exclude "*" --include "*.json" --content-type "application/json; charset=utf-8" --cache-control $ShellCache --region $Region --profile $Profile
 aws s3 sync $SiteDir "s3://$SiteBucket/" --exclude "*" --include "*.rgb" --content-type "application/octet-stream" --cache-control $ImmutableCache --region $Region --profile $Profile
 
-Write-Host "`n=== 8. Invalidate CloudFront app shell ===" -ForegroundColor Cyan
-aws cloudfront create-invalidation --distribution-id $DistributionId --paths "/index.html" "/catalog.json" "/*.js" "/*.css" "/scene/*" "/api/*" --profile $Profile | Out-Null
+Write-Host "`n=== 8. Invalidate CloudFront app shell (if CloudFront enabled) ===" -ForegroundColor Cyan
+if ($DistributionId -and $DistributionId -ne 'NONE') {
+  aws cloudfront create-invalidation --distribution-id $DistributionId --paths "/index.html" "/catalog.json" "/*.js" "/*.css" "/scene/*" "/api/*" --profile $Profile | Out-Null
+} else {
+  Write-Host "CloudFront disabled (direct API Gateway + Private S3 mode) - skipping invalidation."
+}
 
 Write-Host "`n=== 9. Run post-deployment verification ===" -ForegroundColor Cyan
 & (Join-Path $PSScriptRoot 'verify.ps1') -Profile $Profile -Region $Region -StackName $StackName
