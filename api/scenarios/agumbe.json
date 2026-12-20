@@ -1,0 +1,103 @@
+{
+  "id": "agumbe",
+  "name": "Agumbe Ghat",
+  "region": "Karnataka",
+  "lat": 13.49698,
+  "lon": 75.08064,
+  "corridor": "NH169A ghat bends",
+  "source": "https://www.researchgate.net/publication/349531561_Slope_stability_analyses_at_Agumbe_Ghat_section_NH-169A_with_and_without_slope_protection",
+  "weather": "Monsoon",
+  "speed": 46,
+  "sight": 51,
+  "grade": -0.046,
+  "turns": [
+    0,
+    0,
+    0,
+    -9,
+    -11,
+    -11,
+    -11,
+    -11,
+    13,
+    13,
+    13,
+    13,
+    13,
+    -12,
+    -12
+  ],
+  "route": "data/routes/agumbe/centreline.json",
+  "environment": "assets/glb/agumbe.glb",
+  "surfaces": [
+    [
+      0,
+      0.5
+    ]
+  ],
+  "lane": -1.75,
+  "vehicle": "hatch",
+  "vehicles": [
+    "hatch",
+    "suv",
+    "truck",
+    "bus"
+  ],
+  "incidents": [
+    "Wide bus turn",
+    "Slow freight",
+    "Fallen tree"
+  ],
+  "traffic": [
+    [
+      {
+        "type": "bus",
+        "s": 145,
+        "v": -22,
+        "x": 0.15,
+        "delay": 0.7,
+        "to": 1.75,
+        "at": 95
+      }
+    ],
+    [
+      {
+        "type": "truck",
+        "s": 108,
+        "v": 13,
+        "x": -1.75,
+        "delay": 0.7,
+        "to": -1.75,
+        "at": 0
+      }
+    ],
+    [
+      {
+        "type": "tree",
+        "s": 97,
+        "v": 0,
+        "x": -1.75,
+        "delay": 0.7,
+        "to": -1.75,
+        "at": 0
+      }
+    ]
+  ],
+  "seed": 42,
+  "start": 0,
+  "portal": null,
+  "temperature": 28,
+  "camera": [
+    0.32,
+    1.6,
+    12,
+    22
+  ],
+  "anchors": [
+    "reveal",
+    "pedal",
+    "pressure",
+    "end"
+  ],
+  "assumptions": "Illustrative alignment, grades, grip and incidents. Default incident 0. SI except speeds in km/h and temperature in Celsius."
+}

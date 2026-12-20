@@ -1,0 +1,117 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Whiteout atlas, deterministic replay and bounded Brake Lab batches
+Parameters:
+  ReplayConcurrency:
+    Type: Number
+    Default: 2
+    AllowedValues: [1, 2, 3, 4]
+    Description: Reserved Lambda concurrency. Check available regional quota before deployment.
+Resources:
+  Scenes:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+  Signing:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub '${AWS::StackName}-atlas'
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+  ReplayApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: '$default'
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 5
+        ThrottlingRateLimit: 2
+  Compute:
+    Type: AWS::Serverless::Function
+    Properties:
+      Runtime: nodejs24.x
+      CodeUri: api/
+      Handler: index.handler
+      MemorySize: 512
+      ReservedConcurrentExecutions: !Ref ReplayConcurrency
+      Timeout: 10
+      Events:
+        Replay:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ReplayApi
+            Path: /analyse
+            Method: POST
+  ReplayLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${Compute}'
+      RetentionInDays: 7
+  Distribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        DefaultRootObject: index.html
+        Origins:
+          - Id: static
+            DomainName: !GetAtt Scenes.RegionalDomainName
+            OriginAccessControlId: !GetAtt Signing.Id
+            S3OriginConfig:
+              OriginAccessIdentity: ''
+          - Id: api
+            DomainName: !Sub '${ReplayApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}'
+            CustomOriginConfig:
+              OriginProtocolPolicy: https-only
+              OriginSSLProtocols: [TLSv1.2]
+        DefaultCacheBehavior:
+          TargetOriginId: static
+          ViewerProtocolPolicy: redirect-to-https
+          Compress: true
+          DefaultTTL: 600
+          MinTTL: 0
+          MaxTTL: 86400
+          ForwardedValues:
+            QueryString: false
+        CacheBehaviors:
+          - PathPattern: /analyse
+            TargetOriginId: api
+            ViewerProtocolPolicy: https-only
+            AllowedMethods: [DELETE, GET, HEAD, OPTIONS, PATCH, POST, PUT]
+            DefaultTTL: 0
+            MinTTL: 0
+            MaxTTL: 0
+            ForwardedValues:
+              QueryString: false
+              Headers: [Content-Type]
+  ReadScenes:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref Scenes
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource: !Sub '${Scenes.Arn}/*'
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${Distribution}'
+Outputs:
+  DistributionId:
+    Value: !Ref Distribution
+  ApiUrl:
+    Value: !Sub 'https://${ReplayApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/analyse'
+  Site:
+    Value: !GetAtt Distribution.DomainName
+  Bucket:
+    Value: !Ref Scenes

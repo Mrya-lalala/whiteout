@@ -1,0 +1,16 @@
+# Dependencies & generated outputs
+node_modules/
+release/
+verification/
+
+# Logs & archives
+*.log
+*.tar
+*.zip
+*.blend1
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

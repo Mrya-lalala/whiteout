@@ -1,0 +1,106 @@
+#debrief:not([hidden]){
+ display:grid;grid-template-columns:1.35fr 1fr auto;align-items:start;gap:8px 16px;
+ text-align:left;font:13.5px/1.38 system-ui,-apple-system,sans-serif;color:#d2e4ed;
+ border-bottom:1px solid #90bcd538;padding:2px 0 10px
+}
+body.p6-lab-open #report #debrief,#report:has(#details:not([hidden])) #debrief,
+#report:has(#lab:not([hidden])) #debrief,#report:has(#debrief[data-guided]) .dock-compare{display:none}
+
+.story-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:2px}
+#storyBadge{
+ font:700 10px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;
+ padding:3px 7px;border-radius:4px;white-space:nowrap
+}
+#storyBadge[data-tone="hit"]{background:#ff6c5526;color:#ff9b8a;border:1px solid #ff6c5555}
+#storyBadge[data-tone="warn"]{background:#ffbe5c26;color:#ffd28d;border:1px solid #ffbe5c55}
+#storyBadge[data-tone="clear"]{background:#34d39924;color:#86efac;border:1px solid #34d39952}
+#storyBadge[data-tone="neutral"]{background:#90bcd524;color:#b8d7e8;border:1px solid #90bcd544}
+
+#storyTitle{font-size:15.5px;color:#f3fbff;letter-spacing:-.01em}
+#storyWhy{color:#d5e6f0;margin-top:2px}
+#storyLesson{color:#94dcfb;font-size:12.5px;font-weight:500;margin-top:4px}
+#storyLesson[data-mode="guide"]{color:#ffe0a8}
+#storyLesson[data-mode="focus"]{color:#b8eeff}
+
+#storyChips:not([hidden]){display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+#report #debrief .story-chip{
+ font:600 11px/1.15 system-ui,sans-serif;padding:4px 8px;min-height:24px;border-radius:999px;
+ background:#102436;color:#cde4f2;border:1px solid #88b9d438;cursor:pointer;transition:background .15s,border-color .15s
+}
+#report #debrief .story-chip:hover{background:#18344d;border-color:#98d3f26e}
+#report #debrief .story-chip[aria-pressed="true"]{background:#1e4361;border-color:#84dcff;color:#fff}
+#report #debrief .story-chip.cat-driver{border-color:#ffbe5c55;color:#ffd99e}
+#report #debrief .story-chip.cat-vehicle{border-color:#ff846655;color:#ffb4a1}
+#report #debrief .story-chip.cat-environment{border-color:#72c7f055;color:#b6e4fb}
+#report #debrief .story-chip.cat-traffic{border-color:#c6a7ff50;color:#dfd0ff}
+
+#storyAltWrap{border-left:2px solid #f6b35a;padding-left:12px;display:flex;flex-direction:column;gap:4px}
+.story-alt-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#storyAltTag{font:700 10.5px/1.2 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#ffc87a}
+#storyAltTag[data-cat="environment"]{color:#8dd8fb}
+#storyAltTag[data-cat="vehicle"]{color:#ffa792}
+#report #debrief #storyAltNext{
+ font:600 11px/1.1 system-ui,sans-serif;padding:3px 7px;min-height:22px;border-radius:4px;
+ background:#ffffff10;color:#d7e8f2;border:1px solid #96c2da36
+}
+#storyChange{color:#ffda9c;font-size:13.5px}
+#debrief[data-guided] #storyWhy{color:#ffcf87;font-weight:600}
+
+#storyActions{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+#storySteps:not([hidden]){display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding-top:2px}
+#report #debrief button{font:600 12.5px/1.2 system-ui;padding:7px 11px;min-height:34px;white-space:nowrap}
+#report #debrief button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#report #debrief #storyPlay{background:#ffca7b;color:#11202c;border-color:#ffc16b;font-weight:700}
+#report #debrief #storyLabGo{background:#122b3f;color:#9de0ff;border-color:#5cb5df66}
+
+#storyFacts,#storySteps{grid-column:1/-1}
+#storySteps:before{content:'Amber';align-self:center;color:#ffcf87;font:700 11px/1 system-ui;letter-spacing:.06em;text-transform:uppercase;margin-right:2px}
+#storyFacts{max-height:28vh;overflow:auto;overscroll-behavior:contain;border-top:1px solid #88b8d228;padding:7px 2px 2px 0;display:flex;flex-direction:column;gap:6px;scrollbar-width:thin}
+
+.story-strip{background:#091724a8;border:1px solid #88b8d226;border-radius:8px;padding:7px 10px;display:flex;flex-direction:column;gap:5px}
+.strip-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:#9db9cb}
+.strip-legend span{display:inline-flex;align-items:center;gap:5px}
+.strip-legend b{display:inline-block;width:10px;height:6px;border-radius:2px}
+.strip-row{display:flex;flex-direction:column;gap:3px}
+.strip-label{display:flex;justify-content:space-between;font-size:11.5px;color:#d7e8f3}
+.strip-label em{font-style:normal;font-family:ui-monospace,Consolas,monospace;font-size:11px;color:#9cdbf8}
+.strip-row.alt .strip-label em{color:#ffd28d}
+.strip-bar{display:flex;height:8px;background:#0e2233;border-radius:4px;overflow:hidden;gap:1px}
+.seg-app{background:#3b5d74}
+.seg-react{background:#ff7a59}
+.seg-act{background:#f5a642}
+.seg-brake{background:#4fd1f5}
+.strip-row.alt .seg-brake{background:#ffca74}
+.seg-coast{background:#a64d56}
+
+.story-fact-list{display:flex;flex-direction:column;gap:3px}
+.story-fact{font-size:12.5px;color:#cee2ee;padding:1px 0}
+.story-fact.insight{color:#98defd}
+.story-alt-list{display:flex;flex-direction:column;gap:5px;margin-top:4px;padding-top:5px;border-top:1px dashed #88b8d22a}
+.story-alt-item{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:#f4dfbb}
+.story-cat{font:700 10px/1 system-ui;letter-spacing:.05em;text-transform:uppercase;padding:2px 6px;border-radius:4px;background:#ffffff14;color:#d6e9f5}
+.story-cat.driver{background:#ffbe5c26;color:#ffd593}
+.story-cat.environment{background:#52b7e826;color:#9de2ff}
+.story-cat.vehicle{background:#ff846626;color:#ffb4a1}
+#report #debrief .story-alt-item button{min-height:24px;padding:3px 9px;font-size:11.5px;margin-left:auto}
+.story-limit{color:#9ab4c4;font-size:11.5px;padding-top:3px}
+
+/* Remove duplicate controls already served by top layer pills & Break it down */
+body:not(.p6-lab-open) #report :is(#layerBtn,#detailsBtn){display:none}
+
+@media(max-width:850px){
+ body:not(.p6-lab-open) #report :is(#stats,.dock-compare,#alt,#p6PnrJump){display:none}
+ body:not(.p6-lab-open) #report .dock-actions{justify-content:flex-end}
+ #debrief:not([hidden]){grid-template-columns:1fr auto;gap:5px 10px;font-size:12px;line-height:1.32;padding-bottom:6px}
+ #storyMain{grid-column:1/-1}
+ #storyTitle{font-size:13.5px}
+ #storyLesson{font-size:11.5px;margin-top:3px}
+ #storyChips:not([hidden]){display:none}
+ #storyAltWrap{padding-left:8px;gap:3px}
+ #storyChange{font-size:12px}
+ #storyActions{flex-direction:column;gap:5px}
+ #report #debrief button{font-size:11.5px;padding:5px 8px;min-height:30px}
+ #storySteps:not([hidden]){flex-wrap:nowrap;overflow:auto}
+}
+@media(max-height:560px){#debrief:not([hidden]){max-height:28vh;overflow:auto}}
+@media(prefers-reduced-motion:reduce){#report #debrief .story-chip{transition:none}}

@@ -1,0 +1,114 @@
+{
+  "id": "atal",
+  "name": "Atal Tunnel",
+  "region": "Himachal Pradesh",
+  "lat": 32.36353,
+  "lon": 77.13308,
+  "corridor": "Manali south portal",
+  "source": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1661260",
+  "weather": "Snow glare",
+  "speed": 60,
+  "sight": 60,
+  "grade": -0.017,
+  "turns": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    2
+  ],
+  "route": "data/routes/atal/centreline.json",
+  "environment": "assets/glb/atal.glb",
+  "surfaces": [
+    [
+      0,
+      0.72
+    ],
+    [
+      90,
+      0.32
+    ]
+  ],
+  "lane": -1.75,
+  "vehicle": "hatch",
+  "vehicles": [
+    "hatch",
+    "suv",
+    "truck",
+    "bus"
+  ],
+  "incidents": [
+    "Portal traffic",
+    "Tunnel braking",
+    "Exit obstruction"
+  ],
+  "traffic": [
+    [
+      {
+        "type": "suv",
+        "s": 154,
+        "v": 7,
+        "x": -1.75,
+        "delay": 0.7,
+        "to": -1.75,
+        "at": 0
+      }
+    ],
+    [
+      {
+        "type": "bus",
+        "s": 45,
+        "v": 46,
+        "x": -1.75,
+        "delay": 0.85,
+        "to": -1.75,
+        "at": 0
+      },
+      {
+        "type": "hatch",
+        "s": 88,
+        "v": 0,
+        "x": -1.75,
+        "delay": 0.7,
+        "to": -1.75,
+        "at": 0
+      }
+    ],
+    [
+      {
+        "type": "rock",
+        "s": 126,
+        "v": 0,
+        "x": -1.75,
+        "delay": 0.7,
+        "to": -1.75,
+        "at": 0
+      }
+    ]
+  ],
+  "seed": 42,
+  "start": 0,
+  "portal": 90,
+  "temperature": 28,
+  "camera": [
+    0.32,
+    1.6,
+    12,
+    22
+  ],
+  "anchors": [
+    "reveal",
+    "pedal",
+    "pressure",
+    "end"
+  ],
+  "assumptions": "Illustrative alignment, grades, grip and incidents. Default incident 0. SI except speeds in km/h and temperature in Celsius."
+}

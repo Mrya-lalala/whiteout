@@ -1,0 +1,116 @@
+{
+  "id": "yamuna",
+  "name": "Yamuna Expressway",
+  "region": "Mathura · Uttar Pradesh",
+  "lat": 27.66528,
+  "lon": 77.73277,
+  "corridor": "Mathura expressway corridor",
+  "source": "https://www.tribuneindia.com/news/uttar-pradesh/mathura-vehicle-pile-up-leaves-behind-mangled-remains-to-sort-children-search-for-mother/",
+  "weather": "Radiation fog",
+  "speed": 96,
+  "sight": 65,
+  "grade": 0,
+  "turns": [
+    0
+  ],
+  "route": "data/routes/yamuna/centreline.json",
+  "environment": "assets/glb/yamuna.glb",
+  "surfaces": [
+    [
+      0,
+      0.54
+    ]
+  ],
+  "lane": -3.5,
+  "vehicle": "hatch",
+  "vehicles": [
+    "hatch",
+    "suv",
+    "truck",
+    "bus"
+  ],
+  "incidents": [
+    "Queue cascade",
+    "Lane intrusion",
+    "Unlit vehicle"
+  ],
+  "traffic": [
+    [
+      {
+        "type": "suv",
+        "s": 40,
+        "v": 94,
+        "x": -3.5,
+        "delay": 1.4,
+        "to": -3.5,
+        "at": 0
+      },
+      {
+        "type": "hatch",
+        "s": 76,
+        "v": 90,
+        "x": -3.5,
+        "delay": 1.25,
+        "to": -3.5,
+        "at": 0
+      },
+      {
+        "type": "bus",
+        "s": 111,
+        "v": 82,
+        "x": -3.5,
+        "delay": 1,
+        "to": -3.5,
+        "at": 0
+      },
+      {
+        "type": "truck",
+        "s": 184,
+        "v": 0,
+        "x": -3.5,
+        "delay": 0.7,
+        "to": -3.5,
+        "at": 0
+      }
+    ],
+    [
+      {
+        "type": "suv",
+        "s": 68,
+        "v": 52,
+        "x": 0,
+        "delay": 0.5,
+        "to": -3.5,
+        "at": 80
+      }
+    ],
+    [
+      {
+        "type": "hatch",
+        "s": 156,
+        "v": 0,
+        "x": -3.5,
+        "delay": 0.7,
+        "to": -3.5,
+        "at": 0
+      }
+    ]
+  ],
+  "seed": 42,
+  "start": 0,
+  "portal": null,
+  "temperature": 28,
+  "camera": [
+    0.32,
+    1.6,
+    12,
+    22
+  ],
+  "anchors": [
+    "reveal",
+    "pedal",
+    "pressure",
+    "end"
+  ],
+  "assumptions": "Illustrative alignment, grades, grip and incidents. Default incident 0. SI except speeds in km/h and temperature in Celsius."
+}

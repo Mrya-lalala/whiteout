@@ -1,0 +1,101 @@
+{
+  "id": "zojila",
+  "name": "Zoji La",
+  "region": "Kashmir / Ladakh",
+  "lat": 34.27889,
+  "lon": 75.47194,
+  "corridor": "NH1 Baltal–Minamarg",
+  "source": "https://www.nhidcl.com/sites/default/files/tenders/tendors/uploads/7119a/tendor/RFP-FINAL-.pdf",
+  "weather": "Blowing snow",
+  "speed": 42,
+  "sight": 60,
+  "grade": -0.065,
+  "turns": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    14,
+    14,
+    14,
+    14,
+    0,
+    -10,
+    -10,
+    -10
+  ],
+  "route": "data/routes/zojila/centreline.json",
+  "environment": "assets/glb/zojila.glb",
+  "surfaces": [
+    [
+      0,
+      0.29
+    ]
+  ],
+  "lane": -1.75,
+  "vehicle": "hatch",
+  "vehicles": [
+    "hatch",
+    "suv",
+    "truck",
+    "bus"
+  ],
+  "incidents": [
+    "Blind curve · freight",
+    "Stopped truck",
+    "Rockfall"
+  ],
+  "traffic": [
+    [
+      {
+        "type": "truck",
+        "s": 145,
+        "v": -22,
+        "x": 0.15,
+        "delay": 0.7,
+        "to": 1.75,
+        "at": 95
+      }
+    ],
+    [
+      {
+        "type": "truck",
+        "s": 108,
+        "v": 0,
+        "x": -1.75,
+        "delay": 0.7,
+        "to": -1.75,
+        "at": 0
+      }
+    ],
+    [
+      {
+        "type": "rock",
+        "s": 97,
+        "v": 0,
+        "x": -1.75,
+        "delay": 0.7,
+        "to": -1.75,
+        "at": 0
+      }
+    ]
+  ],
+  "seed": 42,
+  "start": 0,
+  "portal": null,
+  "temperature": 28,
+  "camera": [
+    0.32,
+    1.6,
+    12,
+    22
+  ],
+  "anchors": [
+    "reveal",
+    "pedal",
+    "pressure",
+    "end"
+  ],
+  "assumptions": "Illustrative alignment, grades, grip and incidents. Default incident 0. SI except speeds in km/h and temperature in Celsius."
+}

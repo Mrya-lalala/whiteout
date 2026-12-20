@@ -1,0 +1,15 @@
+{
+  "name": "whiteout-atlas",
+  "version": "1.0.0",
+  "description": "Whiteout — Indian Road Risk Atlas: interactive 3D incident simulator, Brake Lab counterfactual studio, and plain-language debrief.",
+  "private": true,
+  "scripts": {
+    "start": "node atlas.cjs",
+    "stage": "node atlas.cjs --site",
+    "test": "node atlas-test.cjs && node phase6-test.cjs && node debrief-test.cjs",
+    "test:browser": "node debrief-browser.cjs && node phase6-browser.cjs && node polish-check.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.56.1"
+  }
+}

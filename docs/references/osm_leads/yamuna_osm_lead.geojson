@@ -1,0 +1,1183 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "anchor": [
+      77.73277,
+      27.66528
+    ],
+    "status": "research_lead_only",
+    "license": "ODbL 1.0"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 193932250,
+        "tags": {
+          "bridge": "yes",
+          "highway": "motorway",
+          "int_ref": "AH1",
+          "lanes": "3",
+          "layer": "1",
+          "maxspeed": "100",
+          "name": "Yamuna Expressway",
+          "name:ur": "\u062c\u0645\u0646\u0627 \u0627\u06cc\u06a9\u0633\u067e\u0631\u06cc\u0633 \u0648\u06d2",
+          "oneway": "yes",
+          "surface": "concrete",
+          "toll": "yes"
+        },
+        "source": "https://api.openstreetmap.org/api/0.6/map?bbox=77.72477,27.65728,77.74077,27.67328",
+        "license": "ODbL 1.0"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.7336077,
+            27.6716397
+          ],
+          [
+            77.7336343,
+            27.6720138
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 193932292,
+        "tags": {
+          "highway": "motorway",
+          "int_ref": "AH1",
+          "lanes": "3",
+          "maxspeed": "100",
+          "name": "Yamuna Expressway",
+          "name:ur": "\u062c\u0645\u0646\u0627 \u0627\u06cc\u06a9\u0633\u067e\u0631\u06cc\u0633 \u0648\u06d2",
+          "oneway": "yes",
+          "surface": "concrete",
+          "toll": "yes"
+        },
+        "source": "https://api.openstreetmap.org/api/0.6/map?bbox=77.72477,27.65728,77.74077,27.67328",
+        "license": "ODbL 1.0"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.7338679,
+            27.6715614
+          ],
+          [
+            77.7338558,
+            27.6713853
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 193932302,
+        "tags": {
+          "bridge": "yes",
+          "highway": "motorway",
+          "int_ref": "AH1",
+          "lanes": "3",
+          "layer": "1",
+          "maxspeed": "100",
+          "name": "Yamuna Expressway",
+          "name:ur": "\u062c\u0645\u0646\u0627 \u0627\u06cc\u06a9\u0633\u067e\u0631\u06cc\u0633 \u0648\u06d2",
+          "oneway": "yes",
+          "surface": "concrete",
+          "toll": "yes"
+        },
+        "source": "https://api.openstreetmap.org/api/0.6/map?bbox=77.72477,27.65728,77.74077,27.67328",
+        "license": "ODbL 1.0"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.7338558,
+            27.6713853
+          ],
+          [
+            77.7338289,
+            27.6709924
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 193932321,
+        "tags": {
+          "bridge": "yes",
+          "highway": "motorway",
+          "int_ref": "AH1",
+          "lanes": "3",
+          "layer": "1",
+          "maxspeed": "100",
+          "name": "Yamuna Expressway",
+          "name:ur": "\u062c\u0645\u0646\u0627 \u0627\u06cc\u06a9\u0633\u067e\u0631\u06cc\u0633 \u0648\u06d2",
+          "oneway": "yes",
+          "surface": "concrete",
+          "toll": "yes"
+        },
+        "source": "https://api.openstreetmap.org/api/0.6/map?bbox=77.72477,27.65728,77.74077,27.67328",
+        "license": "ODbL 1.0"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.7338895,
+            27.6718768
+          ],
+          [
+            77.7338679,
+            27.6715614
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 193932353,
+        "tags": {
+          "highway": "motorway",
+          "int_ref": "AH1",
+          "lanes": "3",
+          "maxspeed": "100",
+          "name": "Yamuna Expressway",
+          "name:ur": "\u062c\u0645\u0646\u0627 \u0627\u06cc\u06a9\u0633\u067e\u0631\u06cc\u0633 \u0648\u06d2",
+          "oneway": "yes",
+          "surface": "concrete",
+          "toll": "yes"
+        },
+        "source": "https://api.openstreetmap.org/api/0.6/map?bbox=77.72477,27.65728,77.74077,27.67328",
+        "license": "ODbL 1.0"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.7335858,
+            27.671302
+          ],
+          [
+            77.7336077,
+            27.6716397
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 193932376,
+        "tags": {
+          "bridge": "yes",
+          "highway": "motorway",
+          "int_ref": "AH1",
+          "lanes": "3",
+          "layer": "1",
+          "maxspeed": "100",
+          "name": "Yamuna Expressway",
+          "name:ur": "\u062c\u0645\u0646\u0627 \u0627\u06cc\u06a9\u0633\u067e\u0631\u06cc\u0633 \u0648\u06d2",
+          "oneway": "yes",
+          "surface": "concrete",
+          "toll": "yes"
+        },
+        "source": "https://api.openstreetmap.org/api/0.6/map?bbox=77.72477,27.65728,77.74077,27.67328",
+        "license": "ODbL 1.0"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.7335549,
+            27.6708668
+          ],
+          [
+            77.7335858,
+            27.671302
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 193932405,
+        "tags": {
+          "highway": "motorway",
+          "int_ref": "AH1",
+          "lanes": "3",
+          "maxspeed": "100",
+          "name": "Yamuna Expressway",
+          "name:ur": "\u062c\u0645\u0646\u0627 \u0627\u06cc\u06a9\u0633\u067e\u0631\u06cc\u0633 \u0648\u06d2",
+          "oneway": "yes",
+          "surface": "concrete",
+          "toll": "yes"
+        },
+        "source": "https://api.openstreetmap.org/api/0.6/map?bbox=77.72477,27.65728,77.74077,27.67328",
+        "license": "ODbL 1.0"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.7336343,
+            27.6720138
+          ],
+          [
+            77.7338012,
+            27.6740588
+          ],
+          [
+            77.7340891,
+            27.6785793
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 193932421,
+        "tags": {
+          "highway": "motorway",
+          "int_ref": "AH1",
+          "lanes": "3",
+          "maxspeed": "100",
+          "name": "Yamuna Expressway",
+          "name:ur": "\u062c\u0645\u0646\u0627 \u0627\u06cc\u06a9\u0633\u067e\u0631\u06cc\u0633 \u0648\u06d2",
+          "oneway": "yes",
+          "surface": "concrete",
+          "toll": "yes"
+        },
+        "source": "https://api.openstreetmap.org/api/0.6/map?bbox=77.72477,27.65728,77.74077,27.67328",
+        "license": "ODbL 1.0"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.7343153,
+            27.6786756
+          ],
+          [
+            77.7340368,
+            27.6740284
+          ],
+          [
+            77.7338895,
+            27.6718768
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 671339742,
+        "tags": {
+          "highway": "unclassified"
+        },
+        "source": "https://api.openstreetmap.org/api/0.6/map?bbox=77.72477,27.65728,77.74077,27.67328",
+        "license": "ODbL 1.0"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.7347302,
+            27.6791482
+          ],
+          [
+            77.7346015,
+            27.6790294
+          ],
+          [
+            77.7337807,
+            27.6785449
+          ],
+          [
+            77.7335179,
+            27.6783881
+          ],
+          [
+            77.7332658,
+            27.6782076
+          ],
+          [
+            77.7322143,
+            27.6769867
+          ],
+          [
+            77.7311468,
+            27.6758988
+          ],
+          [
+            77.7302992,
+            27.6747586
+          ],
+          [
+            77.7300535,
+            27.6743979
+          ],
+          [
+            77.7293444,
+            27.6733571
+          ],
+          [
+            77.7289349,
+            27.6722222
+          ],
+          [
+            77.7288884,
+            27.6720934
+          ],
+          [
+            77.7287704,
+            27.6718749
+          ],
+          [
+            77.7277887,
+            27.6702453
+          ],
+          [
+            77.7267533,
+            27.6685302
+          ],
+          [
+            77.7261924,
+            27.6678105
+          ],
+          [
+            77.7257609,
+            27.667257
+          ],
+          [
+            77.7248812,
+            27.6657604
+          ],
+          [
+            77.7245861,
+            27.6652663
+          ],
+          [
+            77.7243447,
+            27.6644633
+          ],
+          [
+            77.7234167,
+            27.6627149
+          ],
+          [
+            77.7221292,
+            27.6606623
+          ],
+          [
+            77.7213567,
+            27.659484
+          ],
+          [
+            77.7207774,
+            27.6587333
+          ],
+          [
+            77.7203804,
+            27.6579493
+          ],
+          [
+            77.7192914,
+            27.6566331
+          ],
+          [
+            77.7187389,
+            27.6558919
+          ],
+          [
+            77.7177948,
+            27.6542193
+          ],
+          [
+            77.717253,
+            27.6533688
+          ],
+          [
+            77.7169311,
+            27.6526513
+          ],
+          [
+            77.7163732,
+            27.6518245
+          ],
+          [
+            77.7152198,
+            27.6495531
+          ],
+          [
+            77.7142274,
+            27.6477047
+          ],
+          [
+            77.7130794,
+            27.6455568
+          ],
+          [
+            77.7126664,
+            27.644863
+          ],
+          [
+            77.7123928,
+            27.6442405
+          ],
+          [
+            77.7122435,
+            27.6441356
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 671339754,
+        "tags": {
+          "highway": "unclassified"
+        },
+        "source": "https://api.openstreetmap.org/api/0.6/map?bbox=77.72477,27.65728,77.74077,27.67328",
+        "license": "ODbL 1.0"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.7355671,
+            27.7002124
+          ],
+          [
+            77.7357709,
+            27.6983861
+          ],
+          [
+            77.735846,
+            27.6973982
+          ],
+          [
+            77.7358246,
+            27.6955268
+          ],
+          [
+            77.7357066,
+            27.6938358
+          ],
+          [
+            77.7355939,
+            27.6919976
+          ],
+          [
+            77.7354705,
+            27.6902734
+          ],
+          [
+            77.7353793,
+            27.6889834
+          ],
+          [
+            77.7353311,
+            27.6883021
+          ],
+          [
+            77.7352077,
+            27.6868628
+          ],
+          [
+            77.7350146,
+            27.6845589
+          ],
+          [
+            77.7348804,
+            27.6815614
+          ],
+          [
+            77.7347302,
+            27.6791482
+          ],
+          [
+            77.7345693,
+            27.6769772
+          ],
+          [
+            77.7343172,
+            27.6730483
+          ],
+          [
+            77.7341723,
+            27.6713167
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 671384275,
+        "tags": {
+          "highway": "residential"
+        },
+        "source": "https://api.openstreetmap.org/api/0.6/map?bbox=77.72477,27.65728,77.74077,27.67328",
+        "license": "ODbL 1.0"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.7289349,
+            27.6722222
+          ],
+          [
+            77.7304816,
+            27.6710411
+          ],
+          [
+            77.7305916,
+            27.6708772
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 671384276,
+        "tags": {
+          "highway": "service"
+        },
+        "source": "https://api.openstreetmap.org/api/0.6/map?bbox=77.72477,27.65728,77.74077,27.67328",
+        "license": "ODbL 1.0"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.7243957,
+            27.6686728
+          ],
+          [
+            77.7261924,
+            27.6678105
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 671384291,
+        "tags": {
+          "highway": "service",
+          "oneway": "yes"
+        },
+        "source": "https://api.openstreetmap.org/api/0.6/map?bbox=77.72477,27.65728,77.74077,27.67328",
+        "license": "ODbL 1.0"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.7331304,
+            27.6643342
+          ],
+          [
+            77.7328715,
+            27.6646795
+          ],
+          [
+            77.7329144,
+            27.6656487
+          ],
+          [
+            77.7332174,
+            27.6658871
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 671384294,
+        "tags": {
+          "highway": "residential"
+        },
+        "source": "https://api.openstreetmap.org/api/0.6/map?bbox=77.72477,27.65728,77.74077,27.67328",
+        "license": "ODbL 1.0"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.7248812,
+            27.6657604
+          ],
+          [
+            77.7258924,
+            27.6653803
+          ],
+          [
+            77.726469,
+            27.6658601
+          ],
+          [
+            77.7267373,
+            27.6662046
+          ],
+          [
+            77.726579,
+            27.6664089
+          ],
+          [
+            77.72663,
+            27.6664825
+          ],
+          [
+            77.7272361,
+            27.6671049
+          ],
+          [
+            77.7279335,
+            27.667618
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 671384299,
+        "tags": {
+          "highway": "unclassified",
+          "surface": "unpaved"
+        },
+        "source": "https://api.openstreetmap.org/api/0.6/map?bbox=77.72477,27.65728,77.74077,27.67328",
+        "license": "ODbL 1.0"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.7395743,
+            27.6689697
+          ],
+          [
+            77.7404702,
+            27.6680409
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 671384301,
+        "tags": {
+          "highway": "unclassified",
+          "surface": "unpaved"
+        },
+        "source": "https://api.openstreetmap.org/api/0.6/map?bbox=77.72477,27.65728,77.74077,27.67328",
+        "license": "ODbL 1.0"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.7404702,
+            27.6680409
+          ],
+          [
+            77.7413902,
+            27.6687274
+          ],
+          [
+            77.742742,
+            27.6697726
+          ],
+          [
+            77.7436459,
+            27.6704805
+          ],
+          [
+            77.7437639,
+            27.6705541
+          ],
+          [
+            77.7438417,
+            27.670585
+          ],
+          [
+            77.7439436,
+            27.6706135
+          ],
+          [
+            77.7440777,
+            27.6705518
+          ],
+          [
+            77.7440992,
+            27.6704924
+          ],
+          [
+            77.7439114,
+            27.6695184
+          ],
+          [
+            77.7439705,
+            27.6691906
+          ],
+          [
+            77.7441019,
+            27.6685564
+          ],
+          [
+            77.7451614,
+            27.667542
+          ],
+          [
+            77.7452928,
+            27.6674138
+          ],
+          [
+            77.7454752,
+            27.6673496
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 671384302,
+        "tags": {
+          "highway": "unclassified",
+          "surface": "unpaved"
+        },
+        "source": "https://api.openstreetmap.org/api/0.6/map?bbox=77.72477,27.65728,77.74077,27.67328",
+        "license": "ODbL 1.0"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.7404916,
+            27.6657841
+          ],
+          [
+            77.74124,
+            27.6662331
+          ],
+          [
+            77.7415189,
+            27.6665776
+          ],
+          [
+            77.7415189,
+            27.6666655
+          ],
+          [
+            77.7409208,
+            27.6674399
+          ],
+          [
+            77.7404702,
+            27.6680409
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 671384362,
+        "tags": {
+          "highway": "unclassified"
+        },
+        "source": "https://api.openstreetmap.org/api/0.6/map?bbox=77.72477,27.65728,77.74077,27.67328",
+        "license": "ODbL 1.0"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.7341723,
+            27.6713167
+          ],
+          [
+            77.7339256,
+            27.6676418
+          ],
+          [
+            77.7339202,
+            27.6667866
+          ],
+          [
+            77.7339792,
+            27.6666726
+          ],
+          [
+            77.7340919,
+            27.665081
+          ],
+          [
+            77.7342045,
+            27.6644823
+          ],
+          [
+            77.7343333,
+            27.6636414
+          ],
+          [
+            77.734749,
+            27.6611422
+          ],
+          [
+            77.7347356,
+            27.6610044
+          ],
+          [
+            77.7346739,
+            27.6594531
+          ],
+          [
+            77.7346256,
+            27.6590706
+          ],
+          [
+            77.7345586,
+            27.6587974
+          ],
+          [
+            77.7339524,
+            27.6563575
+          ],
+          [
+            77.7337164,
+            27.655393
+          ],
+          [
+            77.7331424,
+            27.6531977
+          ],
+          [
+            77.7330083,
+            27.6527796
+          ],
+          [
+            77.7330029,
+            27.6520193
+          ],
+          [
+            77.7331692,
+            27.6499903
+          ],
+          [
+            77.7337834,
+            27.6469705
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 671384363,
+        "tags": {
+          "highway": "unclassified"
+        },
+        "source": "https://api.openstreetmap.org/api/0.6/map?bbox=77.72477,27.65728,77.74077,27.67328",
+        "license": "ODbL 1.0"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.7341723,
+            27.6713167
+          ],
+          [
+            77.7342689,
+            27.6713594
+          ],
+          [
+            77.7349341,
+            27.6715233
+          ],
+          [
+            77.7351326,
+            27.6715376
+          ],
+          [
+            77.7367043,
+            27.6715946
+          ],
+          [
+            77.7369887,
+            27.6715518
+          ],
+          [
+            77.7389467,
+            27.6695374
+          ],
+          [
+            77.7395743,
+            27.6689697
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 1531385407,
+        "tags": {
+          "highway": "motorway_link",
+          "oneway": "no"
+        },
+        "source": "https://api.openstreetmap.org/api/0.6/map?bbox=77.72477,27.65728,77.74077,27.67328",
+        "license": "ODbL 1.0"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.7328406,
+            27.6623528
+          ],
+          [
+            77.7334049,
+            27.6623335
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 1531385409,
+        "tags": {
+          "highway": "motorway",
+          "int_ref": "AH1",
+          "name": "Yamuna Expressway",
+          "name:ur": "\u062c\u0645\u0646\u0627 \u0627\u06cc\u06a9\u0633\u067e\u0631\u06cc\u0633 \u0648\u06d2",
+          "oneway": "yes",
+          "surface": "concrete",
+          "toll": "yes"
+        },
+        "source": "https://api.openstreetmap.org/api/0.6/map?bbox=77.72477,27.65728,77.74077,27.67328",
+        "license": "ODbL 1.0"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.7326554,
+            27.6564911
+          ],
+          [
+            77.7326089,
+            27.6577326
+          ],
+          [
+            77.7325861,
+            27.6583198
+          ],
+          [
+            77.7325509,
+            27.6594002
+          ],
+          [
+            77.7325791,
+            27.6604745
+          ],
+          [
+            77.7326521,
+            27.6616266
+          ],
+          [
+            77.7328406,
+            27.6623528
+          ],
+          [
+            77.7328584,
+            27.6624214
+          ],
+          [
+            77.7331304,
+            27.6643342
+          ],
+          [
+            77.7331788,
+            27.6647244
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 1531385410,
+        "tags": {
+          "highway": "motorway",
+          "int_ref": "AH1",
+          "lanes": "3",
+          "maxspeed": "100",
+          "name": "Yamuna Expressway",
+          "name:ur": "\u062c\u0645\u0646\u0627 \u0627\u06cc\u06a9\u0633\u067e\u0631\u06cc\u0633 \u0648\u06d2",
+          "oneway": "yes",
+          "surface": "concrete",
+          "toll": "yes"
+        },
+        "source": "https://api.openstreetmap.org/api/0.6/map?bbox=77.72477,27.65728,77.74077,27.67328",
+        "license": "ODbL 1.0"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.7331788,
+            27.6647244
+          ],
+          [
+            77.7332174,
+            27.6658871
+          ],
+          [
+            77.7335549,
+            27.6708668
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 1531385411,
+        "tags": {
+          "highway": "motorway",
+          "int_ref": "AH1",
+          "lanes": "3",
+          "maxspeed": "100",
+          "name": "Yamuna Expressway",
+          "name:ur": "\u062c\u0645\u0646\u0627 \u0627\u06cc\u06a9\u0633\u067e\u0631\u06cc\u0633 \u0648\u06d2",
+          "oneway": "yes",
+          "surface": "concrete",
+          "toll": "yes"
+        },
+        "source": "https://api.openstreetmap.org/api/0.6/map?bbox=77.72477,27.65728,77.74077,27.67328",
+        "license": "ODbL 1.0"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.7338289,
+            27.6709924
+          ],
+          [
+            77.7334167,
+            27.6647151
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 1531385412,
+        "tags": {
+          "highway": "motorway",
+          "int_ref": "AH1",
+          "name": "Yamuna Expressway",
+          "name:ur": "\u062c\u0645\u0646\u0627 \u0627\u06cc\u06a9\u0633\u067e\u0631\u06cc\u0633 \u0648\u06d2",
+          "oneway": "yes",
+          "surface": "concrete",
+          "toll": "yes"
+        },
+        "source": "https://api.openstreetmap.org/api/0.6/map?bbox=77.72477,27.65728,77.74077,27.67328",
+        "license": "ODbL 1.0"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.7334167,
+            27.6647151
+          ],
+          [
+            77.7334049,
+            27.6623335
+          ],
+          [
+            77.7334825,
+            27.6610901
+          ],
+          [
+            77.7333927,
+            27.6600736
+          ],
+          [
+            77.7333181,
+            27.659064
+          ],
+          [
+            77.7331891,
+            27.6582883
+          ],
+          [
+            77.7331386,
+            27.6579727
+          ],
+          [
+            77.7329033,
+            27.6565055
+          ],
+          [
+            77.7327865,
+            27.6557456
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 1531385413,
+        "tags": {
+          "highway": "motorway_link",
+          "oneway": "no"
+        },
+        "source": "https://api.openstreetmap.org/api/0.6/map?bbox=77.72477,27.65728,77.74077,27.67328",
+        "license": "ODbL 1.0"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.7325861,
+            27.6583198
+          ],
+          [
+            77.7331891,
+            27.6582883
+          ]
+        ]
+      }
+    }
+  ]
+}
