@@ -369,20 +369,17 @@
    })
   }
 
-  // 5. Immediate response check (unavoidable within model at this speed?)
+  // A failed immediate response alone cannot rule out later braking windows.
   const immediate=m.cue===null?null:m.point(0)
   if(s.hit&&immediate&&contact(immediate)){
    add('immediate','Even braking the instant the hazard became detectable still led to contact at '+speed+' km/h.',{
-    label:'Too close at '+speed+' km/h',category:'environment',focusT:m.cue,focusS:m.coast.reveal?.s??c.start,layer:1,camera:'cue'
+    label:'Braking at the warning',category:'environment',focusT:m.cue,focusS:m.coast.reveal?.s??c.start,layer:1,camera:'cue'
    })
-   if(a?.status==='none-found'){
-    facts.push('None of the tested brake times after the warning avoided contact at '+speed+' km/h.')
-   }
   }
   if(s.hit&&m.cue!==null&&m.cue>0&&object?.v===0&&spec.length===1){
    const more=lab.model({...c,sight:c.sight*1.65},path,o,speed)
    if(immediate?.state==='contact'&&more.cue!=null&&more.cue<m.cue&&more.point(0).state==='clear'){
-    add('visibility','Limited visibility hid the '+targetName+' until there was too little road left to stop. Longer sight alone gave the warning '+seconds(m.cue-more.cue)+' earlier, which avoided contact.',{
+    add('visibility','With better visibility, the warning about the '+targetName+' came '+seconds(m.cue-more.cue)+' earlier. Braking at that earlier warning avoided contact.',{
      label:'Limited sight',category:'environment',focusT:m.cue,focusS:m.coast.reveal?.s??c.start,layer:1,camera:'cue'
     })
    }
@@ -433,7 +430,7 @@
   const hazardEndS=leadMoving?.s??s.distance
   const {primary:comparison,alternatives}=chooseAlternatives(c,path,o,m,s,a,factors,hazardEndS)
   if(s.hit&&outcomeType==='clear'){
-   if(factors.includes('immediate')&&(a?.status==='none-found'||!comparison||comparison.input.speed!==speed))outcomeType='unavoidable'
+   if(factors.includes('immediate')&&a?.status==='none-found')outcomeType='timing-limited'
    else if(brake===null)outcomeType='no-brake'
    else outcomeType='late-brake'
   }
@@ -450,13 +447,17 @@
 
   // Non-selectable physics insight for hot brakes (28 °C reference) if relevant
   const insights=[]
-  if(s.hit&&c.temperature>260&&cue!=null){
-   const delay=brake===null?.5:Math.max(0,brake-cue)
-   const cool=lab.model({...c,temperature:28},path,o,speed).point(delay)
+  if(s.hit&&c.temperature>260){
+   // Temperature can shift or remove the cue. Replay the actual input on the drive clock.
+   const coldRun=lab.model({...c,temperature:28},path,o,speed).at(recorded.brake).summary
+   const cool=lab.measure(coldRun,recorded.brake,c.start)
+   const input=recorded.brake===null?'no pedal press':'the same pedal time ('+seconds(recorded.brake)+' from the start)'
+   const setup='With brakes starting at 28 °C instead of '+c.temperature+' °C and '+input+', '
    if(cool.state==='clear'){
-    insights.push('Model check: with cool brakes (28 °C) instead of '+c.temperature+' °C, the same braking stopped with '+humanDist(cool.minimum,o.vehicle)+' to spare.')
+    const gap=cool.minimum==null?' without contact':' with a minimum gap of '+humanDist(cool.minimum,o.vehicle)
+    insights.push(setup+'your '+vehName+(coldRun.stopped?' stopped':' passed clear')+gap+'.')
    }else if(contact(cool)&&cool.impact<s.impact-3){
-    insights.push('Model check: with cool brakes (28 °C) instead of '+c.temperature+' °C, closing speed dropped to '+impact(cool.impact)+'.')
+    insights.push(setup+'your '+vehName+' still collided'+(cool.state==='late-contact'?' after stopping':'')+'. Relative impact speed fell from '+impact(s.impact)+' to '+impact(cool.impact)+'.')
    }
   }
 
@@ -468,7 +469,7 @@
    facts.push('None of the tested alternatives produced a clear stop, a clear pass, or a lower impact speed.')
   }
 
-  // 8. Natural-language WHY & TAKEAWAY (varied, specific, never blaming on unavoidable runs)
+  // 8. Natural-language WHY & TAKEAWAY
   let why,takeaway
   if(outcomeType==='indeterminate'){
    why='The simulation reached its end before traffic cleared, so a reliable outcome cannot be confirmed.'
@@ -493,13 +494,13 @@
     why='Your '+vehName+' slowed smoothly without coming close to contact.'
     takeaway='Matching entry speed to visibility keeps stopping well inside your sightline.'
    }
-  }else if(outcomeType==='unavoidable'){
+  }else if(outcomeType==='timing-limited'){
    const leadCause=whyFor('heat')||whyFor('oncoming')||whyFor('visibility')||whyFor('bend')||whyFor('grip')||whyFor('glare')
-   why=(leadCause?leadCause+' ':'')+whyFor('immediate')
+   why=(leadCause?leadCause+' ':'')+'With your original settings, no tested brake pedal timing from the first warning onward avoided contact.'
    if(whyFor('heat')){
     takeaway='On steep descents, repeated foot braking overheats pads and fades stopping power — use engine braking and a lower speed early.'
    }else if(whyFor('oncoming')){
-    takeaway='On narrow bends with oncoming traffic, both vehicles erase the gap together — only a slower entry speed creates escape room.'
+    takeaway='When traffic comes toward you, both vehicles close the gap at once.'
    }else if(whyFor('visibility')||whyFor('glare')){
     takeaway='When fog or glare shortens sightlines, you must slow down before danger appears — reacting later cannot recover lost road.'
    }else if(whyFor('bend')){
@@ -510,9 +511,11 @@
     takeaway='Once entry speed outruns visibility, even an instant reaction cannot leave enough road to stop.'
    }
   }else{
-   // Avoidable collision (no-brake or late-brake)
+   // Describe the recorded input without inferring a timing boundary.
    const main=['response','reaction','queue','merge','closing','oncoming','heat','bend','grip','slope'].map(whyFor).find(Boolean)
-   if(brake===null){
+   if(whyFor('immediate')){
+    why=whyFor('immediate')
+   }else if(brake===null){
     if(object&&(object.type==='tree'||object.type==='rock')){
      why='A '+targetName+' blocked your lane ahead'+(whyFor('slope')?' on a downhill stretch':'')+', and no brake was applied before contact.'
     }else if(main){

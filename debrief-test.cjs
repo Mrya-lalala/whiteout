@@ -40,6 +40,8 @@ function check(c,p,o,analysis){
  assert.doesNotMatch(JSON.stringify(s),/NaN|Infinity|undefined|guarantee|your fault|100% safe|injury probability/i)
  assert(s.headline.length>8&&s.why.length>10&&s.takeaway.length>10)
  assert.notEqual(s.why,s.takeaway,'takeaway should not duplicate why')
+ assert.notEqual(s.outcomeType,'unavoidable')
+ if(s.outcomeType==='timing-limited')assert.equal(analysis?.status,'none-found')
  if(s.recorded.reactionDistance!=null)assert.equal(s.lengths,s.recorded.reactionDistance/vehicles[o.vehicle][9])
  for(const e of s.events)assert(Number.isFinite(e.t)&&Number.isFinite(e.s)&&e.t<=original.end)
  for(const fc of s.factorCards){
@@ -98,15 +100,37 @@ assert.match(near.headline,/0.016 m/)
 assert.equal(near.comparison.metrics.state,'contact')
 assert.equal(near.comparison.input.brake,a.latest+1/120)
 
-// Unavoidable within model (Yamuna unlit vehicle at 96 km/h)
+// No tested post-warning pedal timing worked with the original setup.
 const unav=check(c,p,{vehicle:'hatch',variant:2,brake:null},lab.analyse(c,p,{vehicle:'hatch',variant:2,brake:null}))
-assert.equal(unav.outcomeType,'unavoidable')
-assert.match(unav.why,/Even braking the instant/i)
+assert.equal(unav.outcomeType,'timing-limited')
+assert.match(unav.why,/no tested brake pedal timing/i)
+assert(unav.factors.includes('immediate'))
 
 // Brake overheating + engine braking rescue (Zuluk default truck)
 const zu=road('zuluk'),zp=profile('zuluk'),zo={vehicle:'truck',variant:0,brake:null}
 const zStory=check(zu,zp,zo,lab.analyse(zu,zp,zo))
-assert.equal(zStory.outcomeType,'unavoidable')
+assert.equal(zStory.outcomeType,'timing-limited')
+assert.equal(zStory.comparison.input.speed,zu.speed)
+assert.match(zStory.why,/tested.*pedal/i)
+for(const status of ['unavailable','indeterminate','window']){
+ const fallback=explain(zu,zp,zo,{status})
+ assert.notEqual(fallback.outcomeType,'timing-limited')
+ assert.doesNotMatch(fallback.why,/no tested/i)
+}
+// Change only starting temperature. A different cue must never move the pedal.
+const coldRoad={...zu,temperature:28}
+const coldCoast=run(coldRoad,zp,zo,{watch:true}).summary
+assert(coldCoast.hit)
+assert.equal(coldCoast.impact.toFixed(1),'29.6')
+assert.match(zStory.insights[0],/no pedal.*29\.6 km\/h/i)
+assert.doesNotMatch(zStory.insights[0],/stopped|stops|21\.2 m/i)
+const pedal={...zo,brake:zStory.recorded.cue+.5}
+const coldPedal=run(coldRoad,zp,pedal,{watch:true}).summary
+assert(coldPedal.stopped && !coldPedal.hit)
+assert.equal(coldPedal.reveal,null)
+const fixedClock=explain(zu,zp,pedal)
+assert(fixedClock.insights[0].includes(coldPedal.minimum.toFixed(1)+' m'))
+assert.match(fixedClock.insights[0],/same pedal time/i)
 assert(zStory.factors.includes('heat'))
 assert.equal(zStory.comparison.input.gear,true)
 assert.equal(zStory.comparison.metrics.state,'clear')
@@ -147,7 +171,7 @@ assert.match(exWeather.kind,/outside driver control/i)
 for(const k of ['queue','reaction','early','immediate','grip','slope','heat','oncoming','visibility','bend','merge','glare','speed']){
  assert(seen.has(k),'missing factor '+k)
 }
-for(const ot of ['clear','near-miss','late-contact','unavoidable','no-brake','late-brake','indeterminate']){
+for(const ot of ['clear','near-miss','late-contact','timing-limited','no-brake','late-brake','indeterminate']){
  assert(outcomes[ot]>0,'missing outcomeType '+ot)
 }
 console.log({n,pairs,altChecked,counts,outcomes,seen:[...seen]})

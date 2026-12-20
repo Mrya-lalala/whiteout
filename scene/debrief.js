@@ -32,7 +32,7 @@ export function createDebrief($,show,seek,hooks={}){
   clear:['AVOIDED','clear'],
   'near-miss':['NEAR MISS','warn'],
   'late-contact':['HIT AFTER STOP','hit'],
-  unavoidable:['UNAVOIDABLE AT THIS SPEED','hit'],
+  'timing-limited':['TIMING ALONE FELL SHORT','hit'],
   'no-brake':['COLLISION','hit'],
   'late-brake':['COLLISION','hit'],
   indeterminate:['UNRESOLVED','neutral']
